@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://*.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script>
+(function(){
+  var GA_ID='G-1WWMN3C5K0';
+  if(!GA_ID||['localhost','127.0.0.1','[::1]',''].includes(location.hostname))return;
+  try{if(/[?&]no_ga=0(&|$)/.test(location.search))localStorage.removeItem('no_ga');if(/[?&]no_ga=1(&|$)/.test(location.search))localStorage.setItem('no_ga','1');if(localStorage.getItem('no_ga')==='1')return;}catch(e){}
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',GA_ID);
+  document.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[data-o]');if(l)gtag('event','official_click',{type:l.hostname});});
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>引っ越しの荷物の一時預かりはいくら？預ける日と出す日で総額を計算</title>
+<meta name="description" content="引っ越しやリフォームで荷物を一時的に置く時の総額を、預ける日と出す日から計算します。倉庫の会社・トランクルーム・箱で預けるサービスを、初期費用と「使わないのに払う日数」まで入れて並べます。登録なし・無料。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f5c4a'/%3E%3Cpath d='M6 12h20v14H6z' fill='%23f6f3ec'/%3E%3Cpath d='M4 7h24v5H4z' fill='%23e0a43a'/%3E%3Cpath d='M13 16h6' stroke='%231f5c4a' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://uuhai0625.github.io/nimotsu-okiba/">
+<meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="荷物の置き場ガイド">
+<meta property="og:title" content="引っ越しの荷物の一時預かりはいくら？預ける日と出す日で総額を計算">
+<meta property="og:description" content="引っ越しやリフォームで荷物を一時的に置く時の総額を、預ける日と出す日から計算します。倉庫の会社・トランクルーム・箱で預けるサービスを、初期費用と「使わないのに払う日数」まで入れて並べます。登録なし・無料。">
+<meta property="og:url" content="https://uuhai0625.github.io/nimotsu-okiba/">
+<meta property="og:image" content="https://uuhai0625.github.io/nimotsu-okiba/og.png">
+<meta property="og:image:alt" content="荷物の置き場ガイド 預ける日と出す日で総額を計算">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./style.css?v=20261227a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"荷物の一時預かりの総額計算","url":"https://uuhai0625.github.io/nimotsu-okiba/","description":"引っ越しやリフォームで荷物を一時的に置く時の総額を、預ける日と出す日から計算します。倉庫の会社・トランクルーム・箱で預けるサービスを、初期費用と「使わないのに払う日数」まで入れて並べます。登録なし・無料。","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":"ja","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@type":"Person","name":"uuhai0625","url":"https://uuhai0625.github.io/"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header><div class="in"><a class="brand" href="./">荷物の置き場ガイド</a><nav aria-label="ページ一覧"><a href="./" aria-current="page">総額の計算</a><a href="./tanki/">1か月だけ借りる</a><a href="./kaiyaku/">解約と違約金</a><a href="./tatekae/">リフォーム・建て替え</a></nav></div></header>
+<main id="main"><div class="in">
+<h1>引っ越し・リフォームの荷物の一時預かり、総額はいくら？</h1>
+<p class="lead">預ける日と出す日を入れると、4つの預け方の総額が並びます。トランクルームは「10日だけ」でも翌月末までの料金がかかる会社が多いので、日数ではなく日付で計算します。</p>
+<p class="meta">更新 <time datetime="2026-12-27">2026年12月27日</time> ・ 料金と条件は2026年12月27日に各社の公式ページで確認(仮の月額だけは民間の集計から) ・ 紹介料を受け取るリンクは今はありません(<a href="./about/">運営とデータの扱い</a>)</p>
+
+<div class="tool">
+<form class="card" id="f" novalidate>
+<h2>条件を入れる</h2>
+<div class="two f dates"><div><label class="lb" for="start">預ける日</label><input type="date" id="start"></div><div><label class="lb" for="end">出す日</label><input type="date" id="end"></div></div>
+<fieldset class="r"><legend>荷物の量</legend>
+<label><input type="radio" name="q" value="box">箱だけ(10個くらい)</label>
+<label><input type="radio" name="q" value="one" checked>一人暮らしの家具・家電と箱</label>
+<label><input type="radio" name="q" value="many">2人くらいの家具・家電と箱</label></fieldset>
+<div class="f"><label class="lb" for="rent">トランクルームの月額(円)</label><input type="number" id="rent" inputmode="numeric" min="500" max="500000" step="1" value="21000" aria-describedby="h1"><span class="hint" id="h1">荷物の量に合わせて入れた<strong>仮の額</strong>です。会社と地域で2倍以上変わるので、見つけた部屋の使用料(税込・割引前)に書き換えてください。<a href="#rent-src">仮の額の決め方</a></span></div>
+<fieldset class="r"><legend>トランクルームの場所</legend><div class="two"><label><input type="radio" name="place" value="in" checked>建物の中</label><label><input type="radio" name="place" value="out">屋外コンテナ</label></div></fieldset>
+<div class="f"><label class="lb" for="area">お住まいの地域(倉庫の会社の料金用)</label><select id="area"><option value="0">東京23区</option><option value="1">主な都市圏</option><option value="2" selected>そのほかの地域</option></select><span class="hint">主な都市圏=札幌市、仙台市、東京の23区以外、埼玉、千葉、神奈川、愛知、金沢市、関西(滋賀を除く)、広島の一部、福岡</span></div>
+<details><summary>分かれば入れる(運ぶ費用・見積もり)</summary>
+<div class="f"><label class="lb" for="move">運ぶ費用(入れる時+出す時の合計・円)</label><input type="number" id="move" inputmode="numeric" min="0" step="1"><span class="hint">車を借りる代金や、運送会社の代金。空欄なら入れずに計算します。</span></div>
+<div class="f"><label class="lb" for="quote">引越し会社が荷物を預かる分の見積もり(円)</label><input type="number" id="quote" inputmode="numeric" min="0" step="1"><span class="hint">保管料と、保管で増える作業代の合計。</span></div></details>
+<details><summary>台数と箱の数を変える</summary>
+<div class="two f"><div><label class="lb" for="size">倉庫の広さ</label><select id="size"><option value="S">S 幅113×奥138×高144cm</option><option value="M">M 幅173×奥173×高180cm</option><option value="L" selected>L 幅193×奥193×高194cm</option><option value="LH">LH 幅241×奥143×高208cm</option></select></div><div><label class="lb" for="units">台数</label><input type="number" id="units" inputmode="numeric" min="1" max="20" value="1"></div></div>
+<div class="two f"><div><label class="lb" for="reg">ふつうの箱</label><input type="number" id="reg" inputmode="numeric" min="0" max="200" value="10"></div><div><label class="lb" for="large">大きい箱(ふとん等)</label><input type="number" id="large" inputmode="numeric" min="0" max="200" value="1"></div></div></details>
+<button class="go" type="submit">総額を計算する</button>
+<p class="err" id="err" role="alert" hidden></p>
+</form>
+<div class="card" id="res"><h2 id="rt" tabindex="-1">この条件での総額の目安</h2><noscript><p>計算にはJavaScriptを使います。下の計算例の表は、このままで読めます。</p></noscript><p class="sr" id="st" role="status"></p><div id="out" hidden><div id="body"></div><p class="meta" style="margin-top:12px">割引は入れていません(途中でやめると、割引ぶんを払う決まりの会社があるため)。Bの中は総額の低い順です。紹介料の有無で順番を変えることはありません。</p></div></div>
+</div>
+
+<h2>期間別、最初に見積もりを取る先</h2>
+<div class="tw stack txt" tabindex="0" role="region" aria-label="預ける期間の表"><table><thead><tr><th scope="col">預ける期間</th><th scope="col">最初に見る先</th><th scope="col">理由と、気をつける事</th></tr></thead><tbody><tr><th scope="row">2週間くらいまで</th><td data-l="最初に見る先">引っ越しを頼む会社の一時預かり</td><td data-l="理由と、気をつける事">倉庫の会社もトランクルームも、10日でも1か月分以上かかる。<a href="https://www.the0123.com/option/option/trunk.html" rel="noopener" data-o>アート</a>は、見積もりの時に保管期間と届け先が決まっている依頼に限り、3月18日〜4月10日などは受けられない場合があると案内</td></tr><tr><th scope="row">1か月くらい</th><td data-l="最初に見る先">倉庫の会社</td><td data-l="理由と、気をつける事">月の途中からでも1か月ちょうどで終えられる(モノクラ)。運ぶ手配は別。使えるまで1週間〜10日ほどで、保証会社の審査あり</td></tr><tr><th scope="row">2か月以上</th><td data-l="最初に見る先">トランクルームか、倉庫の会社</td><td data-l="理由と、気をつける事">自分で出し入れするならトランクルーム。初期費用と、解約の連絡の締め日に注意。運ぶのは自分</td></tr><tr><th scope="row">3か月以上・箱だけ</th><td data-l="最初に見る先">箱で預けるサービス</td><td data-l="理由と、気をつける事">家具は入らない。1箱20kgまで(大きい箱は25kg)</td></tr></tbody></table></div>
+
+<h2>10日・1か月・2か月・3か月の計算例</h2>
+<p>一人暮らしの家具と箱を、3月15日に預ける場合です。<strong>運ぶ費用は入っていません。</strong>トランクルームは、屋内・月額21,000円(2〜3畳)と仮に置いた4社の幅。</p>
+<div class="tw mid" tabindex="0" role="region" aria-label="期間の表"><table><thead><tr><th scope="col">期間</th><th scope="col">倉庫の会社<br>(モノクラL 約2.3畳)</th><th scope="col">トランクルーム<br>(2〜3畳・4社の幅)</th><th scope="col">箱だけ預ける<br>(ふつうの箱10個)</th></tr></thead><tbody><tr><th scope="row">10日間(3月15日〜24日)</th><td data-l="倉庫の会社(モノクラL 約2.3畳)" class="n">20,300円</td><td data-l="トランクルーム(2〜3畳・4社の幅)" class="n">35,486円〜64,240円</td><td data-l="箱だけ預ける(ふつうの箱10個)" class="n">28,900円〜30,790円</td></tr><tr><th scope="row">1か月(3月15日〜4月14日)</th><td data-l="倉庫の会社(モノクラL 約2.3畳)" class="n">20,498円</td><td data-l="トランクルーム(2〜3畳・4社の幅)" class="n">35,486円〜64,240円</td><td data-l="箱だけ預ける(ふつうの箱10個)" class="n">28,900円〜34,780円</td></tr><tr><th scope="row">2か月(3月15日〜5月14日)</th><td data-l="倉庫の会社(モノクラL 約2.3畳)" class="n">34,000円</td><td data-l="トランクルーム(2〜3畳・4社の幅)" class="n">56,486円〜88,320円</td><td data-l="箱だけ預ける(ふつうの箱10個)" class="n">28,900円〜38,770円</td></tr><tr><th scope="row">3か月(3月15日〜6月14日)</th><td data-l="倉庫の会社(モノクラL 約2.3畳)" class="n">47,898円</td><td data-l="トランクルーム(2〜3畳・4社の幅)" class="n">77,486円〜112,400円</td><td data-l="箱だけ預ける(ふつうの箱10個)" class="n">22,300円〜25,160円</td></tr></tbody></table></div>
+<ul><li><strong>トランクルームは、10日でも1か月でも同じ額。</strong>3月15日に始めると、どの会社も4月末までの料金がかかるためです。</li>
+<li><strong>箱は、3か月たつ前に出すと、3か月置くより高くなります。</strong>預けた月・翌月・翌々月のうちに箱ごと出すと、追加料金がかかるためです。</li>
+<li>倉庫の会社は「東京23区・主な都市圏」以外の料金です。東京23区のLは、10日で25,800円、3か月で64,481円になります。</li>
+<li>運ぶ費用は、入れる時と出す時の2回かかります。自分の車で運べるか、業者に頼むかで順番が入れ替わるので、分かったら計算の「運ぶ費用」に入れてください。</li></ul>
+
+<h2>引っ越しで、退去と入居の間が空く時</h2>
+<ol><li><strong>まず、引っ越しを頼む会社に聞く。</strong>保管料の例を公開しているのは<a href="https://apple-hikkoshi.jp/toll/" rel="noopener" data-o>アップル引越センター</a>で、2tショート車1台ぶん(単身者ほどの荷物)を1週間で8,800円。引っ越し代とは別で、荷物や時期で変わります。<a href="https://www.hikkoshi-sakai.co.jp/plan/customize.html" rel="noopener" data-o>サカイ</a>も一時預かりを案内していますが、料金は見積もりです。</li>
+<li><strong>預けない方法と比べる。</strong>新居の契約を数日早める日割り家賃、今の部屋を数日延ばす日割り家賃が、預ける総額より低ければ、荷物を2回動かさずに済みます。大家さんか管理会社に聞く額です。</li>
+<li><strong>新居がまだ決まっていないなら、先に伝える。</strong>届け先と期間が決まっている依頼だけを受ける会社があります(アートの案内)。</li>
+<li><strong>見積もりで聞く事:</strong> 保管料は何日単位か / 預ける時と出す時の作業代は入っているか / 途中で一部だけ出せるか / 日程が延びた時の1日ぶんの額 / 補償の上限</li></ol>
+
+<h2>荷物の量と広さの目安</h2>
+<div class="tw mid stack txt" tabindex="0" role="region" aria-label="広さの表"><table><thead><tr><th scope="col">広さ</th><th scope="col">入る量の目安</th><th scope="col">出典</th></tr></thead><tbody><tr><th scope="row">0.25〜0.75畳</th><td data-l="入る量の目安">箱24個〜</td><td data-l="出典"><a href="https://www.quraz.com/guide/size" rel="noopener" data-o>キュラーズ</a></td></tr><tr><th scope="row">1〜1.6畳</th><td data-l="入る量の目安">箱48〜72個</td><td data-l="出典"><a href="https://www.quraz.com/guide/size" rel="noopener" data-o>キュラーズ</a></td></tr><tr><th scope="row">2〜3.3畳</th><td data-l="入る量の目安">箱96〜156個</td><td data-l="出典"><a href="https://www.quraz.com/guide/size" rel="noopener" data-o>キュラーズ</a></td></tr><tr><th scope="row">モノクラ L(幅193×奥193×高194cm)</th><td data-l="入る量の目安">ワンルームの一人暮らし1軒ぶん程度</td><td data-l="出典"><a href="https://www.oshiire.co.jp/contact/faq/" rel="noopener" data-o>押入れ産業</a></td></tr></tbody></table></div>
+<p>キュラーズの箱は、幅50×奥30×高40cmのみかん箱くらいの大きさです。ベッドやソファは箱の数に直しにくいので、縦・横・高さを測って、部屋の入口の幅と一緒に店へ聞くのが確実です。</p>
+
+<h2>「預かる」と「場所を貸す」は、責任が違います</h2>
+<p>トランクルームと呼ばれる物には、会社が荷物を預かる契約と、場所だけを借りて自分で管理する契約があります。<a href="https://www.storageoh.jp/faq/4" rel="noopener" data-o>ストレージ王</a>は、荷物を預かるのではなく場所を貸すサービスだと案内しています。場所を借りる契約では、カビや湿気の手入れは基本的に自分でします。</p>
+<div class="tw mid stack txt" tabindex="0" role="region" aria-label="サービスの表"><table><thead><tr><th scope="col">サービス</th><th scope="col">公式ページにある補償の上限</th></tr></thead><tbody><tr><th scope="row">ハローストレージ</th><td data-l="公式ページにある補償の上限">1室50万円(火災・盗難による損害)。会社が約束するものではなく、変更や中止もあると書かれている <a href="https://www.hello-storage.com/agreement/" rel="noopener" data-o>規約</a></td></tr><tr><th scope="row">モノクラ</th><td data-l="公式ページにある補償の上限">1台100万円(火災・水ぬれ・盗難など。地震・台風などは対象外) <a href="https://www.oshiire.co.jp/contact/faq/" rel="noopener" data-o>よくある質問</a></td></tr><tr><th scope="row">サマリーポケット</th><td data-l="公式ページにある補償の上限">1箱1万円 <a href="https://pocket.sumally.com/" rel="noopener" data-o>公式ページ</a></td></tr></tbody></table></div>
+
+<h2>計算のしかた</h2>
+<details id="rent-src"><summary>トランクルームの月額(仮の額)の決め方</summary><p><a href="https://trunkroom-guide.jp/data/" rel="noopener" data-o>トランクルームガイド(trunkroom-guide.jp)実測データ・2026年10月</a>の、広さごとの中央値を見て置いた、切りのよい額です。会社によって広さの数え方や税の扱いが違うので、相場そのものではありません。</p>
+<div class="tw mid txt" tabindex="0" role="region" aria-label="広さの表"><table><thead><tr><th scope="col">広さ</th><th scope="col">屋内(会社ごとの中央値の幅)</th><th scope="col">屋外(会社ごとの中央値の幅)</th><th scope="col">仮に入れた額(屋内/屋外)</th></tr></thead><tbody><tr><th scope="row">0.5〜1畳(箱だけ)</th><td data-l="屋内(会社ごとの中央値の幅)">6,000〜14,630円</td><td data-l="屋外(会社ごとの中央値の幅)">3,300〜5,280円</td><td data-l="仮に入れた額(屋内/屋外)">7,000円/4,000円</td></tr><tr><th scope="row">2〜3畳(一人暮らし)</th><td data-l="屋内(会社ごとの中央値の幅)">18,700〜39,600円</td><td data-l="屋外(会社ごとの中央値の幅)">10,340〜13,365円</td><td data-l="仮に入れた額(屋内/屋外)">21,000円/11,000円</td></tr><tr><th scope="row">3畳以上(2人くらい)</th><td data-l="屋内(会社ごとの中央値の幅)">32,200〜85,250円</td><td data-l="屋外(会社ごとの中央値の幅)">21,200〜25,300円</td><td data-l="仮に入れた額(屋内/屋外)">35,000円/22,000円</td></tr></tbody></table></div>
+<p>屋内はスペラボ・ハローストレージ・ストレージ王・ドッとあ～るコンテナ・キュラーズ、屋外はそのうちハローストレージ・ストレージ王・ドッとあ～るコンテナの数字。集計日は2026年9月13日〜10月21日です。</p></details>
+<details><summary>トランクルーム4社に入れている費用</summary><ul>
+<li><strong>ハローストレージ:</strong> 使用料(初月は30日で割った日割り+翌月から出す月まで。最短で翌月末)、管理費2,200円/月、事務手数料1か月分、鍵代(屋内3,080円・屋外4,400円)、屋内はセキュリティ登録料1,100円、安心保証パック880円/月。12か月使うと更新料0.5か月分。管理費や鍵代は物件で変わります。安心保証パックに入らない時は、代わりに室内清掃料13,200円がかかります。</li>
+<li><strong>キュラーズ:</strong> 使用料(初月日割り+翌月から出す月まで)、セキュリティカード代2,970円。</li>
+<li><strong>加瀬のレンタルボックス:</strong> 申し込んだ月は無料、翌月から出す月まで(最低1か月分)、管理費1,100円/月、事務手数料1か月分、屋外は鍵代5,500円。預ける日に申し込んだとして計算します。</li>
+<li><strong>イナバボックス:</strong> 使用料(初月日割り+翌月から出す月まで)、管理料1,100円/月、鍵の交換手数料5,500円。保証金(月額の3か月分)は戻るお金なので総額に入れていません。</li></ul></details>
+<details><summary>倉庫の会社と、箱で預けるサービスに入れている費用</summary><ul>
+<li><strong>モノクラ:</strong> 保管料は日割り(1か月未満は1か月分)、作業料3,300円×2回、保証料500円/月。</li>
+<li><strong>minikura HAKOプラン:</strong> 1箱320円/月(大きい箱520円)、初月は月末まで1日10円(17円)、13か月目から300円(480円)、取り出し1,100円(1,320円)。早く出す時は980円と、預けた月なら2か月分・翌月なら1か月分の保管料。</li>
+<li><strong>サマリーポケット エコノミー:</strong> 1箱399円/月(大きい箱595円)、初月は月末まで1日12.9円(19.2円)、取り出し1,100円(1,320円)、早く出す時は1,760円。2026年12月1日からの新料金です。</li>
+<li>どちらも、出した月の保管料は日割りにならないものとして計算しています(預けた月のうちに出す時は月末までの日割り)。</li>
+<li>minikuraは、1年以上預けると取り出し送料が無料になりますが、この計算は1年までです。沖縄・離島へ送る時の追加は入れていません。月末ぎりぎりの取り出しは、翌月の扱いになることがあります。</li></ul></details>
+<details><summary>出典(2026年12月27日に見たページ)</summary><ul><li><a href="https://www.hello-storage.com/flow/initial/" rel="noopener" data-o>ハローストレージ 初期費用について</a></li><li><a href="https://www.hello-storage.com/flow/" rel="noopener" data-o>ハローストレージ 契約の流れ</a></li><li><a href="https://www.hello-storage.com/faq/" rel="noopener" data-o>ハローストレージ よくある質問</a></li><li><a href="https://www.hello-storage.com/agreement/" rel="noopener" data-o>ハローストレージ 規約</a></li><li><a href="https://www.quraz.com/guide/faq.aspx" rel="noopener" data-o>キュラーズ よくある質問</a></li><li><a href="https://www.quraz.com/guide/necessary.aspx" rel="noopener" data-o>キュラーズ 申し込みに必要なもの</a></li><li><a href="https://www.quraz.com/guide/size" rel="noopener" data-o>キュラーズ サイズの目安</a></li><li><a href="https://www.kase3535.com/flow/info/" rel="noopener" data-o>加瀬のレンタルボックス ご利用案内</a></li><li><a href="https://www.inaba-box.jp/flow" rel="noopener" data-o>イナバボックス ご契約の流れ</a></li><li><a href="https://www.inaba-box.jp/qa/contract-period" rel="noopener" data-o>イナバボックス 契約期間と更新</a></li><li><a href="https://www.oshiire.co.jp/service/trunk_room/" rel="noopener" data-o>押入れ産業 モノクラ</a></li><li><a href="https://www.oshiire.co.jp/contact/faq/" rel="noopener" data-o>押入れ産業 よくある質問</a></li><li><a href="https://minikura.com/lineup/nophotobox.html" rel="noopener" data-o>minikura HAKOプラン</a></li><li><a href="https://help.minikura.com/hc/ja/articles/360045388291" rel="noopener" data-o>minikura 早期取り出し料金</a></li><li><a href="https://pocket.sumally.com/pricing" rel="noopener" data-o>サマリーポケット 料金</a></li><li><a href="https://support-pocket.sumally.com/hc/ja/articles/360000030961" rel="noopener" data-o>サマリーポケット 初月の日割り</a></li><li><a href="https://support-pocket.sumally.com/hc/ja/articles/360000272382" rel="noopener" data-o>サマリーポケット 最低保管期間と早期取り出し</a></li><li><a href="https://apple-hikkoshi.jp/toll/" rel="noopener" data-o>アップル引越センター 有料オプション</a></li><li><a href="https://www.the0123.com/option/option/trunk.html" rel="noopener" data-o>アート引越センター 一時預かり</a></li><li><a href="https://www.hikkoshi-sakai.co.jp/plan/customize.html" rel="noopener" data-o>サカイ引越センター オプションの組み合わせ</a></li><li><a href="https://www.storageoh.jp/faq/4" rel="noopener" data-o>ストレージ王 荷物の一時預かり</a></li><li><a href="https://trunkroom-guide.jp/data/" rel="noopener" data-o>トランクルームガイド(trunkroom-guide.jp)実測データ・2026年10月</a> ※会社の公式ではなく、個人サイトの集計。仮の月額だけに使用</li></ul></details>
+<h2>あわせて見るページ</h2><ul class="links"><li><a href="./tanki/"><b>1か月だけ借りる時の総額</b><br>始める日で変わる額と、初期費用の中身</a></li><li><a href="./kaiyaku/"><b>解約の締め日と違約金</b><br>11のサービスの決まりを横に並べた表</a></li><li><a href="./tatekae/"><b>リフォーム・建て替えの荷物</b><br>3・4・6か月の総額と、工事が延びた時の追加</a></li></ul>
+</div></main>
+<footer><div class="in"><p>金額は、公開されている料金を当てはめた目安です。契約の額は店・時期・割引で変わるので、申し込む前に各社の見積もりで確かめてください。各社とは関係のない、個人のサイトです。</p><p>作成: uuhai0625(個人開発) ・ <a href="./about/">運営とデータの扱い</a> ・ まちがいの連絡は<a href="https://uuhai0625.github.io/contact.html">問い合わせページ</a>へ ・ <a href="https://uuhai0625.github.io/">ほかの無料ツール</a></p></div></footer>
+<script src="calc.js?v=20261227a"></script><script src="app.js?v=20261227a"></script>
+</body>
+</html>
