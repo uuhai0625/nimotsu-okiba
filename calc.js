@@ -52,7 +52,7 @@
       if (!first) last = Math.max(last, a + 1);
       full = last - a; var n = full + 1;
       items = [['使用料(初月)', prorate(rent, s)], ['使用料(' + full + 'か月分)', rent * full], ['管理料 1,100円×' + n, 1100 * n], ['鍵の交換手数料(保証金から引かれる)', 5500]];
-      flags.push('ほかに保証金として月額(税別)の3か月分、約' + yen(Math.round(rent * 3 / 1.1)) + 'を先に預け、解約の翌月末に鍵の交換手数料などを引いて戻ります。月の16日以降に始めると、翌々月分の使用料も先に払う場合があります');
+      flags.push('ほかに保証金として月額の3か月分(非課税。' + yen(Math.round(rent * 3 / 1.1)) + '〜' + yen(rent * 3) + ')を先に預け、解約の翌月末に鍵の交換手数料などを引いて戻ります。月の16日以降に始めると、翌々月分の使用料も先に払う場合があります');
     }
     if (monthEnd(last - 1) <= s) flags.push('解約の連絡の期限が、利用開始の前か当日になります。この日に終えられるか、申し込みの時に確認してください');
     return pack(T[id], id, items, monthEnd(last), { notice: monthEnd(last - 1), flags: flags });
@@ -67,13 +67,13 @@
       var n = dim(i), from = i === a ? s.getUTCDate() : 1, to = i === last ? e.getUTCDate() : n;
       sum += rent * (to - from + 1) / n;
     }
-    sum = Math.floor(sum);
-    var min = sum < rent, g = Math.max(1, last - a);
-    var end = min ? new Date(addMonth(s) - DAY) : e;
+    sum = Math.floor(sum + 1e-6);                      // 足し算の誤差で1円減るのを防ぐ
+    var full = new Date(addMonth(s) - DAY), min = e < full || sum < rent, g = Math.max(1, last - a);   // 1か月未満は1か月分、1か月からは日割り(公式の質問)
+    var end = min ? full : e;
     if (end < e) end = e;
     var w = new Date(e - 7 * DAY);                      // 解約は1週間前まで(荷物を出す日から数える)
     return pack('モノクラ(押入れ産業)', 'mono', [
-      [min ? '保管料(1か月未満でも1か月分)' : '保管料(日割りで精算)', Math.max(sum, rent) * units],
+      [min ? '保管料(1か月未満でも1か月分)' : '保管料(日割りで精算)', (min ? rent : sum) * units],
       ['契約時・解約時の作業料 3,300円×2', 6600 * units], ['保証料 500円×' + g, 500 * g * units]], end, { notice: w });
   }
 
@@ -93,7 +93,7 @@
       if (n < 3) early += q * (id === 'sumapo' ? 1760 : 980 + b.m[k] * (2 - n));
     });
     return pack(b.name, id, [['保管料', st], ['取り出し送料', out], ['早く出す時の追加料金', early]], monthEnd(mi(e)),
-      { flags: n < 3 ? ['預けた月から3か月たたないうちに箱ごと出すと、追加料金がかかります'] : [] });
+      { flags: n < 3 ? ['預けた月から3か月たたないうちに箱ごと出すと、追加料金がかかります'] : id === 'minikura' && days(s, e) >= 365 ? ['1年以上預けた箱は、取り出し送料が無料です。ちょうど1年の時は、無料になる日を確認してください'] : [] });
   }
 
   function yen(n) { return Math.round(n).toLocaleString('ja-JP') + '円'; }

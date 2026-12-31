@@ -15,8 +15,10 @@
   function guess() { return Q[f.elements.q.value][f.elements.place.value === 'out' ? 5 : 4]; }
   function isGuess() { return !own && +$('rent').value === guess(); }
   function rentPreset() { if (!own) $('rent').value = guess(); }
+  function room() { return f.elements.q.value + f.elements.place.value; }
+  var ownFor = '';                                       // 月額を入れた時の、荷物の量と場所
   document.querySelector('a[href="#rent-src"]').addEventListener('click', function () { $('rent-src').open = true; });
-  $('rent').addEventListener('input', function () { own = $('rent').value !== ''; });
+  $('rent').addEventListener('input', function () { own = $('rent').value !== ''; ownFor = room(); });
   function preset() { var p = Q[f.elements.q.value]; $('size').value = p[0]; $('units').value = p[1]; $('reg').value = p[2]; $('large').value = p[3]; rentPreset(); }
   Array.prototype.forEach.call(f.elements.q, function (r) { r.addEventListener('change', preset); });
   Array.prototype.forEach.call(f.elements.place, function (r) { r.addEventListener('change', rentPreset); });
@@ -35,7 +37,7 @@
     d.appendChild(el('p', '', '料金がかかるのは' + O.jd(p.billedEnd) + 'まで。' + (p.notice ? '解約の連絡: ' + (p.notice < r.s ? '利用開始の前に確認' : O.jd(p.notice) + 'までに') : '')));
     p.flags.forEach(function (t) { d.appendChild(el('p', '', '※' + t)); });
     var t = el('table', 'bd'), tb = el('tbody');
-    p.items.concat(move ? [['運ぶ費用(入力した額)', move]] : []).forEach(function (i) { var tr = el('tr'); tr.appendChild(el('td', '', i[0])); tr.appendChild(el('td', '', O.yen(i[1]))); tb.appendChild(tr); });
+    p.items.concat(move ? [['運ぶ費用(入力した額)', move]] : []).forEach(function (i) { var tr = el('tr'), th = el('th', '', i[0]); th.scope = 'row'; tr.appendChild(th); tr.appendChild(el('td', '', O.yen(i[1]))); tb.appendChild(tr); });
     t.appendChild(tb); d.appendChild(t); return d;
   }
   // 預け方1つ=1段。金額と「使う日・余分に払う日」だけを出し、内訳は開いて見る
@@ -105,6 +107,9 @@
     var c = cand.sort(function (a, b) { return a[1] - b[1]; })[0], than = c[0] + O.yen(c[1]), noMove = v.move === null && c[0].charAt(0) !== '箱', tx;
     body.appendChild(el('p', 'meta', dates(r.s, r.e))).id = 'cond';
     var say = el('p', 'say'); body.appendChild(say);
+    // 50×30×40cmの箱だけで倉庫の中の大きさを超える時(家具は数えない)
+    var cm = $('size').options[$('size').selectedIndex].text.match(/\d+/g), inside = cm[0] * cm[1] * cm[2] / 1e6 * v.units;
+    if ((v.reg + v.large) * 0.06 > inside) body.appendChild(el('p', 'late', '箱' + (v.reg + v.large) + '個は、選んだ倉庫の大きさ(' + v.size + 'サイズ' + v.units + '台)に入りきらない計算です。倉庫の広さか台数と、トランクルームの月額も変えてください。')).id = 'full';
     var ky = el('p', 'key'); ky.setAttribute('aria-hidden', 'true'); ky.appendChild(el('span', '', '使う日')); ky.appendChild(el('span', 'kx', '出した後も料金がかかる日')); body.appendChild(ky);
     var ax = el('div', 'axis'), k = r.days / O.days(r.s, end) * 100, e1 = el('span', '', O.jd(r.s)), e2 = el('span', 'o', '出す日 ' + O.jd(r.e)), e3 = el('span', '', O.jd(end)); ax.setAttribute('aria-hidden', 'true');
     if (k > 55) e2.style.right = 100 - k + '%'; else e2.style.left = k + '%';
@@ -116,7 +121,8 @@
     var able = sure.length ? sure : r.trunk;
     var B = way(1, 'トランクルームを借りる', '家具もOK、自分で運ぶ', range(able, move), ['月額' + O.yen(v.rent) + (g ? 'は仮の額' : ''), mv]); var bt0 = tape(B, able, r, end, !sure.length);
     if (g) B.querySelector('.yen').prepend(el('i', 'kari', '仮'));
-    if (g) { var gp = el('p', 'tp meta'), bt = el('button', 'lnk', '見つけた部屋の月額に変える'); bt.type = 'button'; bt.addEventListener('click', function () { $('set').open = true; $('rent').focus(); }); gp.appendChild(bt); B.appendChild(gp); }
+    var stale = own && ownFor !== room();
+    if (g || stale) { var gp = el('p', 'tp meta'), bt = el('button', 'lnk', stale ? '月額を直す' : '見つけた部屋の月額に変える'); if (stale) gp.textContent = 'この月額は、荷物の量か場所を変える前に入れた額です。 '; bt.type = 'button'; bt.addEventListener('click', function () { $('set').open = true; $('rent').focus(); }); gp.appendChild(bt); B.appendChild(gp); }
     detail(B, 'b', r.trunk.length + '社の内訳と解約の期限', '総額の低い順。どの会社も、同じ月額' + O.yen(v.rent) + 'でそろえています。' + (sure.length < r.trunk.length ? (sure.length ? '解約の連絡が間に合わない会社は、上の金額の幅に入れていません。' : '4社とも、この日に終えられるか申し込みの時に確認が要ります。') : ''), r.trunk, r, move); body.appendChild(B);
 
     $('rt').textContent = r.days + '日間の総額';
@@ -172,5 +178,5 @@
     if (!calc()) timer = setTimeout(count, 2000);
   }
   calc();
-  window.addEventListener('pageshow', function () { setTimeout(function () { own = +$('rent').value !== guess(); calc(); }, 0); });             // 「戻る」で欄が復元された後に合わせる
+  window.addEventListener('pageshow', function () { setTimeout(function () { own = +$('rent').value !== guess(); if (!ownFor) ownFor = room(); calc(); }, 0); });             // 「戻る」で欄が復元された後に合わせる
 })();

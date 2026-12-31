@@ -35,7 +35,7 @@ h1{font-size:clamp(1.55rem,4.6vw,2.5rem);line-height:1.35;margin:22px 0 8px;font
 .pick input:not(:checked)~svg [fill]:not([fill=none]){fill:#e6f3f8}
 .pick label:hover svg{transform:translateY(-3px)}
 .pick input:checked~b{background:var(--tape);color:#fff}
-.pick input:focus-visible~b{outline:3px solid #0b5f82;outline-offset:3px}
+input[type=date]:focus-within,.pick input:focus-visible~b{outline:3px solid #0b5f82;outline-offset:3px}
 
 /* 日付 */
 .when{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;margin:24px 0 8px}
@@ -75,7 +75,7 @@ h3{font-size:1.1rem;margin:22px 0 6px;line-height:1.5}
 .tape .u{background:var(--tape);color:#fff;padding-left:12px}
 .tape .m{width:4px;margin-left:-2px;top:-7px;bottom:-7px;background:var(--ink)}
 .tape b{position:absolute;top:9px;height:28px;line-height:28px;padding:0 8px;background:#fff;color:#b33f1d;white-space:nowrap;font-size:1.02rem}
-.tape b.c{transform:translateX(-50%)}
+.tape b.c{transform:translateX(-50%)}.fact .tape b{font-size:min(1.02rem,5.2vw)}
 .key{display:flex;flex-wrap:wrap;gap:2px 20px;margin:0;font-size:.86rem}
 .key span::before{content:"";display:inline-block;width:26px;height:12px;margin-right:7px;background:var(--tape)}
 .key .kx::before{background:repeating-linear-gradient(135deg,var(--extra) 0 4px,#f7c3b1 4px 8px)}
@@ -90,8 +90,8 @@ h3{font-size:1.1rem;margin:22px 0 6px;line-height:1.5}
 .co{padding:12px 0;border-top:1px solid var(--line)}
 .co p{margin:2px 0;font-size:.92rem}
 .co h4{display:flex;justify-content:space-between;gap:12px;margin:0;font-size:1rem}
-.bd{border-collapse:collapse;width:100%;font-size:.9rem;margin:6px 0 0}.bd td{padding:2px 0;color:var(--sub)}.bd td:last-child{text-align:right;white-space:nowrap}
-.late{max-width:none;background:var(--sky2);padding:14px 18px;margin:20px 0 0}
+.bd{border-collapse:collapse;width:100%;font-size:.9rem;margin:6px 0 0}.bd th,.bd td{padding:2px 0;color:var(--sub);font-weight:400;text-align:left}.bd td:last-child{text-align:right;white-space:nowrap}
+.late{max-width:none;background:var(--sky2);padding:14px 18px;margin:20px 0 0}#full{margin:14px 0 18px}
 .lnk{border:0;background:none;padding:0;color:var(--link);text-decoration:underline;cursor:pointer}
 
 /* 開いて読む段 */
@@ -117,7 +117,7 @@ p,ul,ol{max-width:42em;margin:0 0 12px}ul,ol{padding-left:1.3em}li{margin:0 0 7p
 .bars{margin:14px 0 6px;display:grid;gap:16px}
 .bars div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:2px 14px;align-items:center}
 .bars i{display:flex;align-items:center;font-style:normal;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-.bars i::before{content:"";height:26px;width:calc(var(--w)*.68%);background:var(--box);margin-right:10px;flex:none}
+.bars i::before{content:"";height:26px;width:calc(var(--w)*.68%);background:var(--box);margin-right:10px;flex:0 1 auto}
 .bars i.b::before{background:#5fa3bf}
 .key .k1::before{background:var(--box)}.key .k2::before{background:#5fa3bf}
 .bars div>span{grid-row:span 2}
